@@ -1,0 +1,80 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.1.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolve version
+        id: ver
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          VERSION="${TAG#v}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Build .gmmod and presets archive
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, zipfile
+          from pathlib import Path
+
+          mod_root = Path("mod")
+          manifest = json.loads((mod_root / "manifest.json").read_text(encoding="utf-8-sig"))
+          mod_id = manifest["id"]
+          version = "${{ steps.ver.outputs.version }}"
+
+          out = Path("dist")
+          out.mkdir(parents=True, exist_ok=True)
+          gmmod_path = out / f"{mod_id}-{version}.gmmod"
+
+          with zipfile.ZipFile(gmmod_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+              for p in sorted(mod_root.rglob("*")):
+                  if p.is_file():
+                      rel = p.relative_to(mod_root).as_posix()
+                      zf.write(p, rel)
+
+          presets_root = Path("presets")
+          presets_zip = None
+          if presets_root.is_dir():
+              presets_zip = out / f"{mod_id}-presets-{version}.zip"
+              with zipfile.ZipFile(presets_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+                  for p in sorted(presets_root.rglob("*")):
+                      if p.is_file():
+                          rel = p.relative_to(presets_root).as_posix()
+                          zf.write(p, rel)
+
+          sha = hashlib.sha256(gmmod_path.read_bytes()).hexdigest()
+          print(f"Built {gmmod_path} ({gmmod_path.stat().st_size} B, sha256={sha})")
+          if presets_zip:
+              print(f"Built {presets_zip} ({presets_zip.stat().st_size} B)")
+          PY
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: DeadSplit ${{ steps.ver.outputs.tag }}
+          generate_release_notes: true
+          prerelease: ${{ contains(steps.ver.outputs.tag, '-') }}
+          files: |
+            dist/*.gmmod
+            dist/*-presets-*.zip

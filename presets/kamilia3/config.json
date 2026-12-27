@@ -1,0 +1,1371 @@
+{
+  "id": "kamilia3",
+  "title": "I Wanna Kill The Kamilia 3",
+  "match": {
+    "assets": [
+      "stage1K2",
+      "stage2K2",
+      "stage3K2",
+      "stageFinalBossA"
+    ],
+    "exeNames": [
+      "i wanna kill the kamilia 3.exe",
+      "i wanna kill the kamilia 3 v2.02.exe",
+      "i wanna kill the kamilia 3 v1.50.exe",
+      "kamilia3.exe"
+    ]
+  },
+  "bosses": [
+    {
+      "id": "flandre",
+      "name": "Flandre Scarlet",
+      "resetFreezeTime": 0.8,
+      "area": {
+        "room": "stage1K1"
+      },
+      "startTrigger": {
+        "type": "room",
+        "room": "stage1K2"
+      },
+      "abortTrigger": {
+        "type": "roomNot",
+        "rooms": [
+          "stage1K2",
+          "stage1K3"
+        ]
+      },
+      "attacks": [
+        {
+          "name": "Bad Spawn",
+          "icon": "Flandre/BadSpawn.png",
+          "end": 11.0
+        },
+        {
+          "name": "Red Cherry",
+          "icon": "Flandre/RedFruit.png",
+          "end": 17.4
+        },
+        {
+          "name": "Rumia",
+          "icon": "Flandre/RumiaBullet.png",
+          "end": 26.0
+        },
+        {
+          "name": "Crazy Spike",
+          "icon": "Flandre/CrazySpike.png",
+          "end": 39.0
+        },
+        {
+          "name": "Darkness",
+          "icon": "Flandre/DarkHead.png",
+          "end": 58.5
+        },
+        {
+          "name": "Mush Mush",
+          "icon": "Flandre/Mush.png",
+          "end": 71.5
+        },
+        {
+          "name": "Hat Witch",
+          "icon": "Flandre/Hat.png",
+          "end": 79.0
+        },
+        {
+          "name": "Final",
+          "icon": "Flandre/Final.png",
+          "progress": {
+            "type": "hp",
+            "object": "objFlandre",
+            "var": "hp",
+            "targetHp": 0
+          },
+          "endTrigger": {
+            "type": "room",
+            "room": "stage1K3",
+            "delay": 1.0
+          }
+        },
+        {
+          "name": "Punishment",
+          "icon": "Flandre/BlackCherry.png",
+          "progress": {
+            "type": "time",
+            "duration": 19.0,
+            "delay": 1.0
+          },
+          "endTrigger": {
+            "type": "save"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shine_bright",
+      "name": "Shine & Bright",
+      "area": {
+        "room": "stage2K1"
+      },
+      "startTrigger": {
+        "type": "room",
+        "room": "stage2K2"
+      },
+      "abortTrigger": {
+        "type": "roomNot",
+        "rooms": [
+          "stage2K2",
+          "stage2K3"
+        ]
+      },
+      "attacks": [
+        {
+          "name": "First Phase",
+          "icon": "ShineBright/Bright.png",
+          "startTrigger": {
+            "type": "bossStart",
+            "delay": 0.05
+          },
+          "progress": {
+            "type": "hp",
+            "object": "objShineBright",
+            "var": "hp",
+            "targetHp": 115
+          },
+          "endTrigger": {
+            "type": "var",
+            "object": "objShineBright",
+            "var": "A",
+            "op": "==",
+            "value": 2,
+            "delay": 1.0
+          }
+        },
+        {
+          "name": "Cirno",
+          "icon": "ShineBright/CirnoBullet.png",
+          "duration": 7.7
+        },
+        {
+          "name": "Wind Witch",
+          "icon": "ShineBright/Wind.png",
+          "duration": 8.3
+        },
+        {
+          "name": "No",
+          "icon": "ShineBright/WhateverHerNameIs.png",
+          "duration": 8.0
+        },
+        {
+          "name": "Dice Roll 1",
+          "displayName": "Dice Roll",
+          "icon": "ShineBright/Dice1.png",
+          "startTrigger": {
+            "type": "var",
+            "builtin": "view_yview",
+            "index": 0,
+            "op": ">=",
+            "value": 600
+          },
+          "endTrigger": {
+            "type": "var",
+            "builtin": "view_yview",
+            "index": 0,
+            "op": "<=",
+            "value": 1
+          }
+        },
+        {
+          "name": "Second Phase",
+          "icon": "ShineBright/Shine.png",
+          "progress": {
+            "type": "hp",
+            "object": "objShineBright",
+            "var": "hp",
+            "targetHp": 50
+          },
+          "endTrigger": {
+            "type": "room",
+            "room": "stage2K3"
+          }
+        },
+        {
+          "name": "AAAAAA",
+          "icon": "ShineBright/AAA.png",
+          "progress": {
+            "type": "time",
+            "duration": 25.0
+          },
+          "endTrigger": {
+            "type": "var",
+            "builtin": "view_yview",
+            "index": 0,
+            "op": ">=",
+            "value": 600
+          }
+        },
+        {
+          "name": "Dice Roll 2",
+          "displayName": "Dice Roll",
+          "icon": "ShineBright/Dice2.png",
+          "endTrigger": {
+            "type": "var",
+            "builtin": "view_yview",
+            "index": 0,
+            "op": "<=",
+            "value": 1
+          }
+        },
+        {
+          "name": "Third Phase",
+          "icon": "ShineBright/ShineBright.png",
+          "progress": {
+            "type": "hp",
+            "object": "objShineBright",
+            "var": "hp",
+            "targetHp": 0
+          },
+          "endTrigger": {
+            "type": "var",
+            "object": "objShineBright",
+            "var": "hp",
+            "op": "<=",
+            "value": 0
+          }
+        },
+        {
+          "name": "Nein Nein Nein",
+          "icon": "ShineBright/Dice9.png",
+          "startTrigger": {
+            "type": "prevAttackEnd",
+            "delay": 12.0
+          },
+          "endTrigger": {
+            "type": "save"
+          }
+        }
+      ]
+    },
+    {
+      "id": "the_guy",
+      "name": "The Guy",
+      "area": {
+        "room": "stage3K1"
+      },
+      "startTrigger": {
+        "type": "room",
+        "room": "stage3K2"
+      },
+      "abortTrigger": {
+        "type": "roomNot",
+        "rooms": [
+          "stage3K2",
+          "stage3K3",
+          "stage3K4"
+        ]
+      },
+      "attacks": [
+        {
+          "name": "Intro Patterns",
+          "icon": "TheGuy/Fire.png",
+          "end": 23.0
+        },
+        {
+          "name": "Screen Flip",
+          "icon": "TheGuy/Poniko.png",
+          "end": 32.0
+        },
+        {
+          "name": "Kracko",
+          "icon": "TheGuy/Kracko.png",
+          "end": 40.0
+        },
+        {
+          "name": "Tiny Bones",
+          "icon": "TheGuy/GuyGlass.png",
+          "end": 58.5
+        },
+        {
+          "name": "The Scythe",
+          "icon": "TheGuy/Scythe.png",
+          "end": 68.0
+        },
+        {
+          "name": "Justice Demon",
+          "icon": "TheGuy/Sieg.png",
+          "progress": {
+            "type": "time",
+            "duration": 15.0
+          },
+          "endTrigger": {
+            "type": "room",
+            "room": "stage3K4"
+          }
+        },
+        {
+          "name": "B E N Z E N",
+          "icon": "TheGuy/Rin.png",
+          "end": 133.0
+        },
+        {
+          "name": "Pre Final Patterns",
+          "icon": "TheGuy/Star.png",
+          "end": 148.0
+        },
+        {
+          "name": "Final",
+          "icon": "TheGuy/SunFire.png",
+          "progress": {
+            "type": "hp",
+            "object": "objGuyHead",
+            "var": "hp",
+            "targetHp": 0
+          },
+          "endTrigger": {
+            "type": "var",
+            "object": "objGuyHead",
+            "var": "hp",
+            "op": "<=",
+            "value": 0,
+            "delay": 2.0
+          }
+        },
+        {
+          "name": "Gun",
+          "icon": "TheGuy/ConsiderIt.png",
+          "endTrigger": {
+            "type": "save"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piano",
+      "name": "Piano",
+      "area": {
+        "room": "stage4CW",
+        "right": 250,
+        "bottom": 400
+      },
+      "showTrigger": {
+        "type": "room",
+        "room": "stage4Q1"
+      },
+      "startTrigger": {
+        "type": "room",
+        "room": "stage4Q1"
+      },
+      "abortTrigger": {
+        "type": "roomNot",
+        "rooms": [
+          "stage4Q1",
+          "stage4CW"
+        ]
+      },
+      "attacks": [
+        {
+          "name": "Pre-Invert",
+          "icon": "Piano/CyanKey.png",
+          "hidden": true,
+          "end": 65.5,
+          "progressDelay": 2.0,
+          "children": [
+            {
+              "name": "Early Attacks",
+              "icon": "Piano/BlueKey.png",
+              "end": 20.0,
+              "progressDelay": 2.0
+            },
+            {
+              "name": "Spinning Attack",
+              "icon": "Piano/GreenKey.png",
+              "end": 28.0
+            },
+            {
+              "name": "Fast Attack",
+              "icon": "Piano/YellowKey.png",
+              "end": 37.0
+            },
+            {
+              "name": "Easy Stuff",
+              "icon": "Piano/CyanKey.png",
+              "end": 56.0
+            },
+            {
+              "name": "Fountain",
+              "icon": "Piano/RedKey.png",
+              "end": 65.5
+            }
+          ]
+        },
+        {
+          "name": "Invert to Slow",
+          "icon": "Piano/BlueKey.png",
+          "hidden": true,
+          "end": 104.0,
+          "children": [
+            {
+              "name": "Invert",
+              "icon": "Piano/RedKey.png",
+              "end": 76.0
+            },
+            {
+              "name": "Circles",
+              "icon": "Piano/GreenKey.png",
+              "end": 81.5
+            },
+            {
+              "name": "Yellow Stream",
+              "icon": "Piano/YellowKey.png",
+              "end": 87.5
+            },
+            {
+              "name": "Triple Piano",
+              "icon": "Piano/CyanKey.png",
+              "end": 89.5
+            },
+            {
+              "name": "Please",
+              "icon": "Piano/BlueKey.png",
+              "end": 104.0
+            }
+          ]
+        },
+        {
+          "name": "Slow",
+          "icon": "Piano/YellowKey.png",
+          "end": 168.0
+        },
+        {
+          "name": "Red/Blue",
+          "icon": "Piano/RedKey.png",
+          "end": 177.5
+        },
+        {
+          "name": "Curving",
+          "icon": "Piano/GreenKey.png",
+          "end": 183.0
+        },
+        {
+          "name": "Final",
+          "icon": "Piano/CyanKey.png",
+          "progress": {
+            "type": "time",
+            "duration": 7.7
+          },
+          "endTrigger": {
+            "type": "save"
+          }
+        }
+      ]
+    },
+    {
+      "id": "emperor_miku",
+      "name": "Emperor Miku",
+      "resetFreezeTime": 4.4,
+      "area": {
+        "room": "stage4CW",
+        "left": 250,
+        "right": 550,
+        "bottom": 400
+      },
+      "showTrigger": {
+        "type": "room",
+        "room": "stage4Q3"
+      },
+      "startTrigger": {
+        "type": "room",
+        "room": "stage4Q3"
+      },
+      "abortTrigger": {
+        "type": "roomNot",
+        "rooms": [
+          "stage4Q3",
+          "stage4CW"
+        ]
+      },
+      "attacks": [
+        {
+          "name": "Pattern",
+          "icon": "FruitOrange.png",
+          "startTrigger": {
+            "type": "bossStart",
+            "delay": 0.1
+          },
+          "progress": {
+            "type": "hp",
+            "object": "emperorMiku",
+            "var": "nowHP",
+            "targetHp": 75
+          },
+          "endTrigger": {
+            "type": "var",
+            "object": "emperorMiku",
+            "var": "nowHP",
+            "op": "<=",
+            "value": 75
+          }
+        },
+        {
+          "name": "Count to 15",
+          "icon": "FruitCyan.png",
+          "progress": {
+            "type": "hp",
+            "object": "emperorMiku",
+            "var": "nowHP",
+            "targetHp": 60
+          },
+          "endTrigger": {
+            "type": "var",
+            "object": "emperorMiku",
+            "var": "nowHP",
+            "op": "<=",
+            "value": 60
+          }
+        },
+        {
+          "name": "Lines",
+          "icon": "FruitViolet.png",
+          "progress": {
+            "type": "hp",
+            "object": "emperorMiku",
+            "var": "nowHP",
+            "targetHp": 45
+          },
+          "endTrigger": {
+            "type": "var",
+            "object": "emperorMiku",
+            "var": "nowHP",
+            "op": "<=",
+            "value": 45
+          }
+        },
+        {
+          "name": "Grey Circles",
+          "icon": "FruitYellow.png",
+          "progress": {
+            "type": "hp",
+            "object": "emperorMiku",
+            "var": "nowHP",
+            "targetHp": 30
+          },
+          "endTrigger": {
+            "type": "var",
+            "object": "emperorMiku",
+            "var": "nowHP",
+            "op": "<=",
+            "value": 30
+          }
+        },
+        {
+          "name": "Fruit Waves",
+          "icon": "FruitRed.png",
+          "progress": {
+            "type": "hp",
+            "object": "emperorMiku",
+            "var": "nowHP",
+            "targetHp": 15
+          },
+          "endTrigger": {
+            "type": "var",
+            "object": "emperorMiku",
+            "var": "nowHP",
+            "op": "<=",
+            "value": 15
+          }
+        },
+        {
+          "name": "Final",
+          "icon": "FruitFive.png",
+          "progress": {
+            "type": "hp",
+            "object": "emperorMiku",
+            "var": "nowHP",
+            "targetHp": 0
+          },
+          "endTrigger": {
+            "type": "save"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dotkid_miku",
+      "name": "Dotkid Miku",
+      "area": {
+        "room": "stage4CW",
+        "left": 550
+      },
+      "showTrigger": {
+        "type": "room",
+        "room": "stage4Q2"
+      },
+      "startTrigger": {
+        "type": "room",
+        "room": "stage4Q2"
+      },
+      "abortTrigger": {
+        "type": "roomNot",
+        "rooms": [
+          "stage4Q2",
+          "stage4CW"
+        ]
+      },
+      "attacks": [
+        {
+          "name": "Pattern",
+          "icon": "FruitYellow.png",
+          "end": 16.0,
+          "progressDelay": 2.4
+        },
+        {
+          "name": "Stay in The Middle",
+          "icon": "FruitRed.png",
+          "end": 29.0
+        },
+        {
+          "name": "Three Circles",
+          "icon": "FruitBlue.png",
+          "end": 31.0,
+          "progress": {
+            "type": "time",
+            "duration": 1.2,
+            "resolution": 3
+          }
+        },
+        {
+          "name": "Red/Blue",
+          "icon": "FruitRedBlue.png",
+          "end": 46.0
+        },
+        {
+          "name": "Impossible",
+          "icon": "KidHead.png",
+          "end": 55.0
+        },
+        {
+          "name": "Grey Burst",
+          "icon": "FruitGrey.png",
+          "end": 57.5
+        },
+        {
+          "name": "Elevating Fruit",
+          "icon": "RevKidHead.png",
+          "end": 66.0
+        },
+        {
+          "name": "Triple Color Burst",
+          "icon": "KappaPride.png",
+          "end": 68.4
+        },
+        {
+          "name": "Outrage",
+          "icon": "FruitViolet.png",
+          "end": 91.5
+        },
+        {
+          "name": "Final",
+          "icon": "FruitCyan.png",
+          "progress": {
+            "type": "time",
+            "duration": 10.0
+          },
+          "endTrigger": {
+            "type": "save"
+          }
+        }
+      ]
+    },
+    {
+      "id": "colonel",
+      "name": "Colonel",
+      "area": {
+        "room": "stage4CW",
+        "left": 250,
+        "right": 550,
+        "top": 400
+      },
+      "showTrigger": {
+        "type": "room",
+        "room": "stage4Q4"
+      },
+      "startTrigger": {
+        "type": "room",
+        "room": "stage4Q4"
+      },
+      "abortTrigger": {
+        "type": "roomNot",
+        "rooms": [
+          "stage4Q4",
+          "stage4CW"
+        ]
+      },
+      "attacks": [
+        {
+          "name": "Intro",
+          "icon": "Colonel/Intro.png",
+          "end": 7.0,
+          "progressDelay": 2.6
+        },
+        {
+          "name": "First Attack",
+          "icon": "Colonel/First.png",
+          "end": 29.0
+        },
+        {
+          "name": "Dots",
+          "icon": "Colonel/Dots.png",
+          "end": 47.0
+        },
+        {
+          "name": "Green Seeds",
+          "icon": "Colonel/Seeds.png",
+          "end": 58.0
+        },
+        {
+          "name": "Blue Arrows",
+          "icon": "Colonel/Arrows.png",
+          "end": 75.5
+        },
+        {
+          "name": "Curving",
+          "icon": "Colonel/Curving.png",
+          "end": 95.5
+        },
+        {
+          "name": "Final",
+          "icon": "Colonel/Final.png",
+          "end": 124.0
+        },
+        {
+          "name": "Platform",
+          "icon": "Colonel/Platform.png",
+          "progress": {
+            "type": "hp",
+            "object": "bos2a",
+            "var": "hp",
+            "targetHp": 0
+          },
+          "endTrigger": {
+            "type": "save"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lunarmagic",
+      "name": "LunarMagic",
+      "area": {
+        "room": "stage5Benter"
+      },
+      "showTrigger": {
+        "type": "room",
+        "room": "stage5B1"
+      },
+      "startTrigger": {
+        "type": "room",
+        "room": "stage5B1"
+      },
+      "abortTrigger": {
+        "type": "roomNot",
+        "rooms": [
+          "stage5B1",
+          "stage5Benter"
+        ]
+      },
+      "attacks": [
+        {
+          "name": "First Attacks",
+          "icon": "FruitPurple.png",
+          "end": 20.3,
+          "progressDelay": 1.5
+        },
+        {
+          "name": "The Upstream",
+          "icon": "FruitYellow.png",
+          "end": 27.3
+        },
+        {
+          "name": "Fruit Six",
+          "icon": "FruitBlue.png",
+          "end": 34.5
+        },
+        {
+          "name": "Green Lines",
+          "icon": "FruitGreen.png",
+          "end": 39.9
+        },
+        {
+          "name": "Zig Zag",
+          "icon": "FruitRed.png",
+          "end": 49.5
+        },
+        {
+          "name": "Curving",
+          "icon": "FruitGrey.png",
+          "end": 58.0
+        },
+        {
+          "name": "Flower",
+          "icon": "FruitAzure.png",
+          "end": 71.6
+        },
+        {
+          "name": "Big Fruit Bursts",
+          "icon": "FruitOrange.png",
+          "end": 86.5
+        },
+        {
+          "name": "Pre Final Patterns",
+          "icon": "FruitCyan.png",
+          "end": 95.0
+        },
+        {
+          "name": "Final",
+          "icon": "FruitViolet.png",
+          "progress": {
+            "type": "time",
+            "end": 107.0
+          },
+          "endTrigger": {
+            "type": "save"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doruppi",
+      "name": "Doruppi",
+      "area": {
+        "room": "stage5Denter"
+      },
+      "showTrigger": {
+        "type": "room",
+        "room": "stage5D1"
+      },
+      "startTrigger": {
+        "type": "room",
+        "room": "stage5D1"
+      },
+      "abortTrigger": {
+        "type": "roomNot",
+        "rooms": [
+          "stage5D1",
+          "stage5Denter"
+        ]
+      },
+      "attacks": [
+        {
+          "name": "Intro",
+          "icon": "Doruppi/FruitGrey.png",
+          "end": 14.0,
+          "progressDelay": 1.0
+        },
+        {
+          "name": "RNG Stage 1",
+          "icon": "Doruppi/FruitGreen.png",
+          "end": 27.0
+        },
+        {
+          "name": "Stars and Circles",
+          "icon": "Doruppi/FruitYellow.png",
+          "end": 67.0
+        },
+        {
+          "name": "RNG Stage 2",
+          "icon": "Doruppi/FruitRed.png",
+          "end": 75.5
+        },
+        {
+          "name": "Flowers and Fans",
+          "icon": "Doruppi/FruitPurple.png",
+          "end": 126.0
+        },
+        {
+          "name": "Mikus",
+          "icon": "Doruppi/MikuAd.png",
+          "end": 157.0
+        },
+        {
+          "name": "Polygons and Lines",
+          "icon": "Doruppi/FruitBlue.png",
+          "end": 183.3
+        },
+        {
+          "name": "RNG Stage 3",
+          "icon": "Doruppi/MikuMain.png",
+          "end": 194.0
+        },
+        {
+          "name": "Shapes and Chokes",
+          "icon": "Doruppi/FruitOrange.png",
+          "progress": {
+            "type": "time",
+            "end": 201.0
+          },
+          "endTrigger": {
+            "type": "save"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cyber",
+      "name": "Cyber",
+      "area": {
+        "room": "stage5Fenter"
+      },
+      "showTrigger": {
+        "type": "room",
+        "room": "stage5F1"
+      },
+      "startTrigger": {
+        "type": "room",
+        "room": "stage5F1"
+      },
+      "abortTrigger": {
+        "type": "roomNot",
+        "rooms": [
+          "stage5F1",
+          "stage5Fenter"
+        ]
+      },
+      "attacks": [
+        {
+          "name": "Memes You Hard",
+          "icon": "Cyber/RedArrows.png",
+          "end": 13.5,
+          "progressDelay": 3.0
+        },
+        {
+          "name": "Highschool Hentai",
+          "icon": "Cyber/RedBlueOrbs.png",
+          "end": 22.0
+        },
+        {
+          "name": "Ouija Hype",
+          "icon": "Cyber/RedBlueBullets.png",
+          "end": 39.0
+        },
+        {
+          "name": "Like This",
+          "icon": "NotLikeThis.png",
+          "end": 57.0
+        },
+        {
+          "name": "Bouncy Balls",
+          "icon": "Cyber/RedBall.png",
+          "end": 65.0
+        },
+        {
+          "name": "Disco Jump",
+          "icon": "Cyber/Outrage.png",
+          "end": 74.0
+        },
+        {
+          "name": "The Spiral",
+          "icon": "Cyber/SpiralLines.png",
+          "end": 86.0
+        },
+        {
+          "name": "Bad Setup",
+          "icon": "Cyber/RedBlueSeeds.png",
+          "end": 93.0
+        },
+        {
+          "name": "Spooky Shiny Ghost",
+          "icon": "Cyber/GhostBullet.png",
+          "end": 109.0
+        },
+        {
+          "name": "Final",
+          "icon": "Cyber/Cyber.png",
+          "progress": {
+            "type": "time",
+            "end": 118.0
+          },
+          "endTrigger": {
+            "type": "save"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kamilia",
+      "name": "Kamilia",
+      "area": {
+        "room": "Mstage7",
+        "left": 2000
+      },
+      "showTrigger": {
+        "type": "room",
+        "room": "stageFinalBossA"
+      },
+      "startTrigger": {
+        "type": "room",
+        "room": "stageFinalBossA"
+      },
+      "endTrigger": {
+        "type": "room",
+        "room": "endingRoom"
+      },
+      "abortTrigger": {
+        "type": "roomNot",
+        "rooms": [
+          "stageFinalBossA",
+          "stageFinalBossB",
+          "stageFinalBossC",
+          "endingRoom"
+        ]
+      },
+      "attacks": [
+        {
+          "name": "First Phase",
+          "icon": "Kamilia/KamiliaP1.png",
+          "startTrigger": {
+            "type": "bossStart",
+            "delay": 1.0
+          },
+          "progress": {
+            "type": "hp",
+            "object": "objFKamilia",
+            "var": "hp",
+            "targetHp": 0
+          },
+          "endTrigger": {
+            "type": "var",
+            "object": "objFKamilia",
+            "var": "hp",
+            "op": "<=",
+            "value": 0
+          },
+          "children": [
+            {
+              "name": "Bombs",
+              "icon": "Kamilia/Bomb.png",
+              "repeatable": true,
+              "startTrigger": [
+                {
+                  "type": "bossStart",
+                  "delay": 1.7
+                },
+                {
+                  "type": "attackEnd",
+                  "attack": "Circles"
+                }
+              ],
+              "duration": 2.8
+            },
+            {
+              "name": "Lazers",
+              "icon": "Kamilia/Lazer.png",
+              "repeatable": true,
+              "duration": 8.5
+            },
+            {
+              "name": "Red/Blue Pattern",
+              "icon": "Kamilia/RedBlast.png",
+              "repeatable": true,
+              "duration": 5.0
+            },
+            {
+              "name": "Moons",
+              "icon": "Kamilia/Moon.png",
+              "repeatable": true,
+              "duration": 6.5
+            },
+            {
+              "name": "Bigger Bombs",
+              "icon": "Kamilia/BigBomb.png",
+              "repeatable": true,
+              "duration": 7.0
+            },
+            {
+              "name": "Red/Blue RNG",
+              "icon": "Kamilia/BlueBlast.png",
+              "repeatable": true,
+              "duration": 7.5
+            },
+            {
+              "name": "Circles",
+              "icon": "Kamilia/BlueStar.png",
+              "repeatable": true,
+              "duration": 3.4
+            }
+          ]
+        },
+        {
+          "name": "Second Phase",
+          "icon": "Kamilia/KamiliaP2.png",
+          "attackOrder": "random",
+          "startTrigger": {
+            "type": "room",
+            "room": "stageFinalBossB",
+            "delay": 0.5
+          },
+          "progress": {
+            "type": "time",
+            "duration": 83.0
+          },
+          "endTrigger": {
+            "type": "room",
+            "room": "stageFinalBossC"
+          },
+          "children": [
+            {
+              "name": "Aqua",
+              "icon": "Kamilia/Aqua.png",
+              "startTrigger": {
+                "type": "all",
+                "triggers": [
+                  {
+                    "type": "var",
+                    "object": "world",
+                    "var": "dsPhase",
+                    "value": 6
+                  },
+                  {
+                    "type": "parentStart",
+                    "delay": 2.5
+                  }
+                ]
+              },
+              "duration": 8.0
+            },
+            {
+              "name": "Darkness",
+              "icon": "Kamilia/Darkness.png",
+              "startTrigger": {
+                "type": "all",
+                "triggers": [
+                  {
+                    "type": "var",
+                    "object": "world",
+                    "var": "dsPhase",
+                    "value": 1
+                  },
+                  {
+                    "type": "parentStart",
+                    "delay": 2.5
+                  }
+                ]
+              },
+              "duration": 8.0
+            },
+            {
+              "name": "Earth",
+              "icon": "Kamilia/Earth.png",
+              "startTrigger": {
+                "type": "all",
+                "triggers": [
+                  {
+                    "type": "var",
+                    "object": "world",
+                    "var": "dsPhase",
+                    "value": 9
+                  },
+                  {
+                    "type": "parentStart",
+                    "delay": 2.5
+                  }
+                ]
+              },
+              "duration": 8.0
+            },
+            {
+              "name": "Flame",
+              "icon": "Kamilia/Flame.png",
+              "startTrigger": {
+                "type": "all",
+                "triggers": [
+                  {
+                    "type": "var",
+                    "object": "world",
+                    "var": "dsPhase",
+                    "value": 7
+                  },
+                  {
+                    "type": "parentStart",
+                    "delay": 2.5
+                  }
+                ]
+              },
+              "duration": 8.0
+            },
+            {
+              "name": "Frozen",
+              "icon": "Kamilia/Frozen.png",
+              "startTrigger": {
+                "type": "all",
+                "triggers": [
+                  {
+                    "type": "var",
+                    "object": "world",
+                    "var": "dsPhase",
+                    "value": 2
+                  },
+                  {
+                    "type": "parentStart",
+                    "delay": 2.5
+                  }
+                ]
+              },
+              "duration": 8.0
+            },
+            {
+              "name": "Insanity",
+              "icon": "Kamilia/Insanity.png",
+              "startTrigger": {
+                "type": "all",
+                "triggers": [
+                  {
+                    "type": "var",
+                    "object": "world",
+                    "var": "dsPhase",
+                    "value": 10
+                  },
+                  {
+                    "type": "parentStart",
+                    "delay": 2.5
+                  }
+                ]
+              },
+              "duration": 8.0
+            },
+            {
+              "name": "Insects",
+              "icon": "Kamilia/Insects.png",
+              "startTrigger": {
+                "type": "all",
+                "triggers": [
+                  {
+                    "type": "var",
+                    "object": "world",
+                    "var": "dsPhase",
+                    "value": 3
+                  },
+                  {
+                    "type": "parentStart",
+                    "delay": 2.5
+                  }
+                ]
+              },
+              "duration": 8.0
+            },
+            {
+              "name": "Miracle",
+              "icon": "Kamilia/Miracle.png",
+              "startTrigger": {
+                "type": "all",
+                "triggers": [
+                  {
+                    "type": "var",
+                    "object": "world",
+                    "var": "dsPhase",
+                    "value": 8
+                  },
+                  {
+                    "type": "parentStart",
+                    "delay": 2.5
+                  }
+                ]
+              },
+              "duration": 8.0
+            },
+            {
+              "name": "Rainbow",
+              "icon": "Kamilia/Rainbow.png",
+              "startTrigger": {
+                "type": "all",
+                "triggers": [
+                  {
+                    "type": "var",
+                    "object": "world",
+                    "var": "dsPhase",
+                    "value": 5
+                  },
+                  {
+                    "type": "parentStart",
+                    "delay": 2.5
+                  }
+                ]
+              },
+              "duration": 8.0
+            },
+            {
+              "name": "Wind",
+              "icon": "Kamilia/Wind.png",
+              "startTrigger": {
+                "type": "all",
+                "triggers": [
+                  {
+                    "type": "var",
+                    "object": "world",
+                    "var": "dsPhase",
+                    "value": 4
+                  },
+                  {
+                    "type": "parentStart",
+                    "delay": 2.5
+                  }
+                ]
+              },
+              "duration": 8.0
+            }
+          ]
+        },
+        {
+          "name": "Final Phase",
+          "icon": "Kamilia/KamiliaP3.png",
+          "startTrigger": {
+            "type": "prevAttackEnd",
+            "delay": 0.2
+          },
+          "progress": {
+            "type": "hp",
+            "object": "objFKamilia3rd",
+            "var": "hp",
+            "targetHp": 0
+          },
+          "children": [
+            {
+              "name": "Purple Bullets",
+              "icon": "Kamilia/PurpleArrow.png",
+              "duration": 14.0
+            },
+            {
+              "name": "Geometry",
+              "icon": "Kamilia/Geometry.png",
+              "duration": 13.0
+            },
+            {
+              "name": "Curving Diamonds",
+              "icon": "Kamilia/Diamond.png",
+              "duration": 25.0
+            },
+            {
+              "name": "Bullet Hell",
+              "icon": "Kamilia/PurpleStar.png",
+              "duration": 21.0
+            },
+            {
+              "name": "Scratches",
+              "icon": "Kamilia/Miracle.png",
+              "duration": 24.0
+            },
+            {
+              "name": "Final",
+              "icon": "Kamilia/FinalArrow.png",
+              "duration": 25.0
+            },
+            {
+              "name": "DO IT",
+              "icon": "SwiftRage.png",
+              "startTrigger": {
+                "type": "prevAttackEnd"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

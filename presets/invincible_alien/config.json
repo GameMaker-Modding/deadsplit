@@ -1,0 +1,97 @@
+{
+  "id": "invincible_alien",
+  "title": "Invincible Alien",
+  "match": {
+    "assets": [
+      "room150",
+      "room151",
+      "objmiku"
+    ],
+    "exeNames": [
+      "invincible alien.exe"
+    ]
+  },
+  "bosses": [
+    {
+      "id": "invincible_alien",
+      "name": "Invincible Alien",
+      "startTrigger": {
+        "type": "room",
+        "room": "room150"
+      },
+      "endTrigger": {
+        "type": "room",
+        "room": "room151"
+      },
+      "abortTrigger": {
+        "type": "roomNot",
+        "rooms": [
+          "room150",
+          "room151"
+        ]
+      },
+      "attacks": [
+        {
+          "name": "Intro",
+          "icon": "FruitBlue.png",
+          "end": 18.5
+        },
+        {
+          "name": "Early Patterns",
+          "icon": "BlackCherry.png",
+          "end": 47.0
+        },
+        {
+          "name": "Darkness 1",
+          "icon": "FruitLightGrey.png",
+          "end": 56.7
+        },
+        {
+          "name": "Chorus",
+          "icon": "FruitOrange.png",
+          "end": 81.85
+        },
+        {
+          "name": "White Line",
+          "icon": "FruitWhite.png",
+          "end": 94.5
+        },
+        {
+          "name": "Central Dance",
+          "icon": "FruitYellow.png",
+          "end": 116.5
+        },
+        {
+          "name": "Darkness 2",
+          "icon": "FruitGrey.png",
+          "end": 138.85
+        },
+        {
+          "name": "That Jump",
+          "icon": "FruitViolet.png",
+          "end": 143.0
+        },
+        {
+          "name": "Meteors",
+          "icon": "FruitGreen.png",
+          "end": 148.0
+        },
+        {
+          "name": "Curving Teleport",
+          "icon": "FruitAzure.png",
+          "end": 151.5
+        },
+        {
+          "name": "Timing Drop",
+          "icon": "FruitPurple.png",
+          "end": 164.0
+        },
+        {
+          "name": "Final",
+          "icon": "FruitCyan.png",
+          "end": 177.0
+        }
+      ]
+    }
+  ]
+}

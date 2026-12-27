@@ -1,0 +1,109 @@
+{
+  "id": "contrary",
+  "title": "I wanna be the contrary",
+  "match": {
+    "assets": [
+      "roommiku",
+      "objrin",
+      "roomend"
+    ],
+    "exeNames": [
+      "i wanna be the contrary.exe"
+    ]
+  },
+  "bosses": [
+    {
+      "id": "benzen",
+      "name": "BENZEN",
+      "area": {
+        "room": "rSelectStage"
+      },
+      "startTrigger": {
+        "type": "room",
+        "room": "roommiku"
+      },
+      "endTrigger": {
+        "type": "room",
+        "room": "roomend"
+      },
+      "abortTrigger": {
+        "type": "roomNot",
+        "rooms": [
+          "roommiku",
+          "roomend"
+        ]
+      },
+      "attacks": [
+        {
+          "name": "Intro",
+          "icon": "Intro.png",
+          "end": 23.3,
+          "progressDelay": 2.0
+        },
+        {
+          "name": "Pattern",
+          "icon": "Pattern.png",
+          "end": 41.0
+        },
+        {
+          "name": "Crazy Yellow Apple",
+          "icon": "Crazy Yellow Apple.png",
+          "end": 47.0
+        },
+        {
+          "name": "Lines",
+          "icon": "Lines.png",
+          "end": 61.0
+        },
+        {
+          "name": "Kill the Apple",
+          "icon": "Kill the apple.png",
+          "end": 69.5,
+          "progressDelay": 0.5
+        },
+        {
+          "name": "Flower",
+          "icon": "Flower.png",
+          "end": 76.5
+        },
+        {
+          "name": "Curving",
+          "icon": "curving.png",
+          "end": 94.5
+        },
+        {
+          "name": "Blue RNG",
+          "icon": "Blue RNG.png",
+          "end": 108.5
+        },
+        {
+          "name": "Black Intro",
+          "icon": "Black Intro.png",
+          "end": 116.5,
+          "progressDelay": 1.0
+        },
+        {
+          "name": "Mad Apples",
+          "icon": "Mad Apples.png",
+          "end": 131.5
+        },
+        {
+          "name": "C2H4Cl2",
+          "icon": "C2H4Cl2.png",
+          "end": 145.0
+        },
+        {
+          "name": "K3 HYPE",
+          "icon": "K3 HYPE.png",
+          "end": 175.5,
+          "progressDelay": 1.0
+        },
+        {
+          "name": "Final",
+          "icon": "Final.png",
+          "end": 198.0
+        }
+      ]
+    }
+  ]
+}

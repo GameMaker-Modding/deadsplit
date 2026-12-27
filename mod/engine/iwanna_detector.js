@@ -65,6 +65,34 @@ const SAVENUM_GLOBAL_NAMES = [
     "save_num",
 ];
 
+const RESTART_KEY_GLOBAL_NAMES = [
+    "Restartkey",
+    "restartKey",
+    "restartkey",
+    "restartbutton",
+    "restartButton",
+    "buttonRestart",
+    "buttonrestart",
+    "key_restart",
+    "restart_key",
+    "rKey",
+];
+
+const WORLD_OBJECT_NAMES = [
+    "world",
+    "objWorld",
+    "oWorld",
+    "World",
+    "obj_world",
+];
+
+const WORLD_RESTART_KEY_VARS = [
+    "gameRestart",
+    "restartKey",
+    "rKey",
+    "keyRestart",
+];
+
 const assetCache = new Map();
 
 export function getAssetIndex(name) {
@@ -180,12 +208,15 @@ export class IWannaDetector {
 
         this._playerObjs = [];
         this._saveObjs = [];
+        this._worldObjs = [];
         this._saveImageState = new Map();
 
         this._deathEmittedThisLife = false;
         this._lastDeathStep = -1000;
         this._lastRestartStep = -1000;
         this._lastSaveStep = -1000;
+        this._lastRestartKeyStep = -1000;
+        this._lastSaveReadStep = -1000;
         this._roomChangedAtStep = -1000;
         this._restartPendingFromBuiltin = false;
         this._vanishCandidateStep = -1;
@@ -228,6 +259,53 @@ export class IWannaDetector {
                 this._saveObjs.push(idx);
             }
         }
+
+        this._worldObjs = [];
+        for (const name of WORLD_OBJECT_NAMES) {
+            const idx = getAssetIndex(name);
+            if (idx >= 0 && !this._worldObjs.includes(idx)) {
+                this._worldObjs.push(idx);
+            }
+        }
+    }
+
+    _getCandidateRestartKeys() {
+        const keys = [82]; // 'R'
+        for (let i = 0; i < RESTART_KEY_GLOBAL_NAMES.length; i++) {
+            const v = gm.variable_global_get(RESTART_KEY_GLOBAL_NAMES[i]);
+            if (typeof v === "number" && v >= 8 && v <= 254 && !keys.includes(v)) {
+                keys.push(v);
+            }
+        }
+        for (let i = 0; i < this._worldObjs.length; i++) {
+            const ids = gm.instance_list(this._worldObjs[i]);
+            if (ids.length === 0) continue;
+            const wid = ids[0];
+            const varNames = gm.variable_instance_get_names(wid);
+            if (!varNames || varNames.length === 0) continue;
+            const varSet = new Set(varNames);
+            for (let j = 0; j < WORLD_RESTART_KEY_VARS.length; j++) {
+                const vname = WORLD_RESTART_KEY_VARS[j];
+                if (!varSet.has(vname)) continue;
+                const v = gm.variable_instance_get(wid, vname);
+                if (typeof v === "number" && v >= 8 && v <= 254 && !keys.includes(v)) {
+                    keys.push(v);
+                }
+            }
+        }
+        return keys;
+    }
+
+    _isRestartKeyDownNow() {
+        const keys = this._getCandidateRestartKeys();
+        for (let i = 0; i < keys.length; i++) {
+            try {
+                if (gml.keyboard_check(keys[i])) return true;
+            } catch (_) {
+                // Ignore
+            }
+        }
+        return false;
     }
 
     _readGlobalDeathCount() {
@@ -294,13 +372,14 @@ export class IWannaDetector {
         });
     }
 
-    _signalRestart(source) {
+    _signalRestart(source, sameRoom = true) {
         if (this.stepCount - this._lastRestartStep < 2) return;
         this._lastRestartStep = this.stepCount;
         this._deathEmittedThisLife = false;
         this._vanishCandidateStep = -1;
         this._emit("restart", {
             source,
+            sameRoom,
             step: this.stepCount,
             roomId: this.roomId,
             roomName: this.roomName,
@@ -381,12 +460,51 @@ export class IWannaDetector {
             );
         }
 
-        // 4. Restart builtins: game_restart, room_restart, room_goto.
+        // 4. Track restart key presses in step_pre and save-file reads before room_goto.
+        this._hooks.push(
+            gm.hook_step_pre(() => {
+                if (this._isRestartKeyDownNow()) {
+                    this._lastRestartKeyStep = this.stepCount;
+                }
+            })
+        );
+
+        if (gm.builtin_exists("file_bin_open")) {
+            this._hooks.push(
+                gm.hook_builtin("file_bin_open", (ctx) => {
+                    // mode 0 = read; save-load scripts open the save file for reading right before room_goto.
+                    if (ctx.args.length >= 2 && Number(ctx.args[1]) === 0 &&
+                        typeof ctx.args[0] === "string" && /save/i.test(ctx.args[0])) {
+                        this._lastSaveReadStep = this.stepCount;
+                    }
+                })
+            );
+        }
+        if (gm.builtin_exists("file_text_open_read")) {
+            this._hooks.push(
+                gm.hook_builtin("file_text_open_read", (ctx) => {
+                    if (ctx.args.length >= 1 && typeof ctx.args[0] === "string" && /save/i.test(ctx.args[0])) {
+                        this._lastSaveReadStep = this.stepCount;
+                    }
+                })
+            );
+        }
+        if (gm.builtin_exists("buffer_load")) {
+            this._hooks.push(
+                gm.hook_builtin("buffer_load", (ctx) => {
+                    if (ctx.args.length >= 1 && typeof ctx.args[0] === "string" && /save/i.test(ctx.args[0])) {
+                        this._lastSaveReadStep = this.stepCount;
+                    }
+                })
+            );
+        }
+
+        // 5. Restart builtins: game_restart, room_restart, room_goto.
         if (gm.builtin_exists("game_restart")) {
             this._hooks.push(
                 gm.hook_builtin("game_restart", () => {
                     this._restartPendingFromBuiltin = true;
-                    this._signalRestart("game_restart");
+                    this._signalRestart("game_restart", false);
                 })
             );
         }
@@ -394,7 +512,7 @@ export class IWannaDetector {
             this._hooks.push(
                 gm.hook_builtin("room_restart", () => {
                     this._restartPendingFromBuiltin = true;
-                    this._signalRestart("room_restart");
+                    this._signalRestart("room_restart", true);
                 })
             );
         }
@@ -402,11 +520,16 @@ export class IWannaDetector {
             this._hooks.push(
                 gm.hook_builtin("room_goto", (ctx) => {
                     const target = ctx.args.length > 0 ? ctx.args[0] : -1;
-                    // In I Wanna engines, R-key scrLoadGame() typically calls room_goto(savedRoom)
-                    // either when already dead or to restart the current room.
-                    if (this._deathEmittedThisLife || target === this.roomId) {
+                    const sameRoom = (target === this.roomId);
+                    const restartKeyActive = (this.stepCount - this._lastRestartKeyStep <= 1) || this._isRestartKeyDownNow();
+                    const saveFileLoaded = (this.stepCount - this._lastSaveReadStep <= 1);
+                    // Detect both dead/same-room reloads AND live R-key / save-load warps back to a pre-boss hub room.
+                    if (this._deathEmittedThisLife || sameRoom || restartKeyActive || saveFileLoaded) {
                         this._restartPendingFromBuiltin = true;
-                        this._signalRestart("room_goto");
+                        const src = restartKeyActive ? "room_goto:restart_key"
+                            : saveFileLoaded ? "room_goto:save_load"
+                            : "room_goto";
+                        this._signalRestart(src, sameRoom);
                     }
                 })
             );

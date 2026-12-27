@@ -752,8 +752,8 @@ export class DeadSplitTimeline {
         }
 
         if (this.status === STATUS.RECORDING) {
-            if (this.bossTime <= boss.resetFreezeTime) {
-                // Inside resetFreezeTime: do not treat restart as death or cancel (matches DeadSplit).
+            if (boss.resetFreezeTime > 0 && this.bossTime <= boss.resetFreezeTime && ev.sameRoom !== false) {
+                // Inside resetFreezeTime on same-room reset: do not treat restart as death or cancel.
                 return;
             }
             if (this.settings.treatRestartAsDeath) {

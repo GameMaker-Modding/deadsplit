@@ -1,7 +1,7 @@
 {
   "id": "deadsplit",
   "name": "DeadSplit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "GMML",
   "description": "In-game boss and avoidance split tracker with progress bars, PB markers, and pass rates for I Wanna fangames.",
   "entry": "main.js"

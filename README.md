@@ -99,10 +99,12 @@ deadsplit/
 └── README.md
 ```
 
-For zero-copy development, link `mod/` directly into GMML's runtime `mods/` folder:
+Use the GMML CLI (`gmml.exe`) to deploy, package, or refresh types:
 
 ```powershell
-New-Item -ItemType Junction -Path "<gmml-bin>\mods\deadsplit" -Target "<deadsplit-repo>\mod"
+gmml deploy --presets   # Copies mod/ -> mods/deadsplit/ and presets/* -> data/deadsplit/configs/
+gmml pack               # Builds dist/deadsplit-0.1.0.gmmod
+gmml update-types       # Refreshes types/gmml.d.ts from gmml.exe
 ```
 
 ## Credits

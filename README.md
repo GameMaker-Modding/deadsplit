@@ -11,7 +11,7 @@ Unlike external CheatEngine-based trackers that rely on fragile memory pointer c
   - **Full Table** (authentic DeadSplit table layout): toggle anytime with `F6` to view stats in any room, with 6 switchable stat views (`Deaths / Rate`, `Gets / Chance`, `Death Count`, `Success Rate`, `Attack Time`, `Max Streak`).
 - **Universal 18-Engine I Wanna Detection**: frame-exact death, restart, and save detection across YoYoYo, Better, Lemon, Nikaple, Verve, Renex, Yuuutu, Seph, K-R, and custom engines.
 - **Zero-Config Fallback + Live Split Recorder**: automatically tracks room deaths, survival timer, and PB in any game without a config; press `F11` to mark splits live and `Shift+F11` to export a ready-to-use JSON config into `data/deadsplit/configs/`.
-- **External Editable Game Configs & Custom Icons**: DeadSplit ships as a pure core mod with no hardcoded built-in game configs. Drop editable JSON configs or self-contained packs (such as the sample packs in `presets/` for *I wanna be the contrary*, *Invincible Alien*, and *I Wanna Kill The Kamilia 3*) into `<gmml>/data/deadsplit/configs/` and press `F12` in-game to hot-reload edits instantly.
+- **External Editable Game Configs & Custom Icons**: DeadSplit ships as a pure core mod with no hardcoded built-in game configs. Extract `deadsplit-presets-<version>.zip` (or copy `presets/`) directly into `<gmml>/data/deadsplit/`—opened via the **Data** button in GMML Launcher—and press `F12` in-game to hot-reload edits instantly.
 
 ## Hotkeys
 
@@ -30,7 +30,7 @@ Unlike external CheatEngine-based trackers that rely on fragile memory pointer c
 
 ## Adding Custom Game Configs & Icons
 
-All user files live in `<gmml>/data/deadsplit/` (open via **Open Data** in GMML Launcher):
+All user files live in `<gmml>/data/deadsplit/` (click **Data** next to DeadSplit in GMML Launcher's **Mods** tab; to use the bundled sample configs, extract `deadsplit-presets-<version>.zip` directly into this folder):
 
 ```text
 data/deadsplit/
@@ -93,7 +93,7 @@ DeadSplit follows the standard GMML mod repository layout:
 ```text
 deadsplit/
 ├── mod/               # Pure shippable mod root (1:1 with mods/deadsplit/ and .gmmod)
-├── presets/           # Optional standalone game config packs (copy into data/deadsplit/configs/)
+├── presets/           # Optional starter data layout (1:1 with data/deadsplit/, contains configs/)
 ├── types/gmml.d.ts    # GMML API type definitions
 ├── jsconfig.json      # Enables automatic VS Code IntelliSense for mod/**/*.js
 └── README.md
@@ -102,7 +102,7 @@ deadsplit/
 Use the GMML CLI (`gmml.exe`) to deploy, package, or refresh types:
 
 ```powershell
-gmml deploy --presets   # Copies mod/ -> mods/deadsplit/ and presets/* -> data/deadsplit/configs/
+gmml deploy --presets   # Copies mod/ -> mods/deadsplit/ and presets/* -> data/deadsplit/
 gmml pack               # Builds dist/deadsplit-0.1.0.gmmod
 gmml update-types       # Refreshes types/gmml.d.ts from gmml.exe
 ```

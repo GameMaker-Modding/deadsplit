@@ -219,6 +219,8 @@ export class IWannaDetector {
         this._lastSaveReadStep = -1000;
         this._roomChangedAtStep = -1000;
         this._restartPendingFromBuiltin = false;
+        this._pendingRoomTransition = false;
+        this._pendingRoomTransitionStep = -1000;
         this._vanishCandidateStep = -1;
 
         this._deathGlobalTracker = null; // { name, indexed }
@@ -372,7 +374,7 @@ export class IWannaDetector {
         });
     }
 
-    _signalRestart(source, sameRoom = true) {
+    _signalRestart(source, sameRoom = true, pendingRoomTransition = false) {
         if (this.stepCount - this._lastRestartStep < 2) return;
         this._lastRestartStep = this.stepCount;
         this._deathEmittedThisLife = false;
@@ -380,6 +382,7 @@ export class IWannaDetector {
         this._emit("restart", {
             source,
             sameRoom,
+            pendingRoomTransition,
             step: this.stepCount,
             roomId: this.roomId,
             roomName: this.roomName,
@@ -503,16 +506,20 @@ export class IWannaDetector {
         if (gm.builtin_exists("game_restart")) {
             this._hooks.push(
                 gm.hook_builtin("game_restart", () => {
+                    this._pendingRoomTransition = true;
+                    this._pendingRoomTransitionStep = this.stepCount;
                     this._restartPendingFromBuiltin = true;
-                    this._signalRestart("game_restart", false);
+                    this._signalRestart("game_restart", false, true);
                 })
             );
         }
         if (gm.builtin_exists("room_restart")) {
             this._hooks.push(
                 gm.hook_builtin("room_restart", () => {
+                    this._pendingRoomTransition = true;
+                    this._pendingRoomTransitionStep = this.stepCount;
                     this._restartPendingFromBuiltin = true;
-                    this._signalRestart("room_restart", true);
+                    this._signalRestart("room_restart", true, true);
                 })
             );
         }
@@ -520,6 +527,10 @@ export class IWannaDetector {
             this._hooks.push(
                 gm.hook_builtin("room_goto", (ctx) => {
                     const target = ctx.args.length > 0 ? ctx.args[0] : -1;
+                    // room_goto defers the actual room switch until end-of-step; suppress
+                    // startTrigger re-evaluation on the outgoing room until hook_room_start fires.
+                    this._pendingRoomTransition = true;
+                    this._pendingRoomTransitionStep = this.stepCount;
                     const sameRoom = (target === this.roomId);
                     const restartKeyActive = (this.stepCount - this._lastRestartKeyStep <= 1) || this._isRestartKeyDownNow();
                     const saveFileLoaded = (this.stepCount - this._lastSaveReadStep <= 1);
@@ -529,7 +540,7 @@ export class IWannaDetector {
                         const src = restartKeyActive ? "room_goto:restart_key"
                             : saveFileLoaded ? "room_goto:save_load"
                             : "room_goto";
-                        this._signalRestart(src, sameRoom);
+                        this._signalRestart(src, sameRoom, true);
                     }
                 })
             );
@@ -554,6 +565,7 @@ export class IWannaDetector {
                 this.roomName = getRoomName(roomId);
                 this.roomSpeed = getRoomSpeed();
                 this._roomChangedAtStep = this.stepCount;
+                this._pendingRoomTransition = false;
                 this._saveImageState.clear();
                 this._vanishCandidateStep = -1;
 
@@ -631,6 +643,11 @@ export class IWannaDetector {
                     }
                 }
 
+                // Safety clear if a room_goto was invalid/cancelled and hook_room_start never fired.
+                if (this._pendingRoomTransition && this.stepCount - this._pendingRoomTransitionStep > 5) {
+                    this._pendingRoomTransition = false;
+                }
+
                 this._emit("step", {
                     step: this.stepCount,
                     dt: 1.0 / this.roomSpeed,
@@ -639,6 +656,7 @@ export class IWannaDetector {
                     roomName: this.roomName,
                     playerAlive: this.playerAlive,
                     playerPos: this.playerPos,
+                    roomTransitionPending: this._pendingRoomTransition,
                 });
             })
         );

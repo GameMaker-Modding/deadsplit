@@ -179,6 +179,8 @@ export class DeadSplitTimeline {
         // Transient per-step event flags
         this._savedThisStep = false;
         this._restartedThisStep = false;
+        this._awaitingRoomTransition = false;
+        this._awaitingTransitionSteps = 0;
         this._dirtyStats = false;
     }
 
@@ -693,6 +695,9 @@ export class DeadSplitTimeline {
     // ---- Events from IWannaDetector ----
 
     onRoomStart(ev) {
+        this._awaitingRoomTransition = false;
+        this._awaitingTransitionSteps = 0;
+
         // Fallback room tracker update
         if (ev.roomName !== this.fallback.roomName) {
             this.fallback.roomName = ev.roomName;
@@ -764,6 +769,10 @@ export class DeadSplitTimeline {
         }
 
         this.status = STATUS.WAITING;
+        if (ev && ev.pendingRoomTransition) {
+            this._awaitingRoomTransition = true;
+            this._awaitingTransitionSteps = 0;
+        }
     }
 
     onSave() {
@@ -796,15 +805,25 @@ export class DeadSplitTimeline {
                 }
             }
 
+            if (this._awaitingRoomTransition) {
+                this._awaitingTransitionSteps += 1;
+                if (this._awaitingTransitionSteps > 5) {
+                    this._awaitingRoomTransition = false;
+                    this._awaitingTransitionSteps = 0;
+                }
+            }
+
             if (this.status === STATUS.WAITING) {
-                this._autoDetectBossSelection(ev);
-                const curBoss = this.activeBoss;
-                if (curBoss) {
-                    const ctx = this._makeEvalContext(ev, null);
-                    for (const trig of curBoss.startTriggers) {
-                        if (trig.check(ctx)) {
-                            this._startBoss(ev);
-                            break;
+                if (!ev.roomTransitionPending && !this._awaitingRoomTransition) {
+                    this._autoDetectBossSelection(ev);
+                    const curBoss = this.activeBoss;
+                    if (curBoss) {
+                        const ctx = this._makeEvalContext(ev, null);
+                        for (const trig of curBoss.startTriggers) {
+                            if (trig.check(ctx)) {
+                                this._startBoss(ev);
+                                break;
+                            }
                         }
                     }
                 }
